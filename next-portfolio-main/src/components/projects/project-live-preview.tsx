@@ -13,9 +13,11 @@ type Props = {
   title: string;
   /** Rendered instead of the frame if it never loads. */
   fallback: React.ReactNode;
+  /** Start interaction after load when a visitor explicitly opened the sandbox. */
+  activateOnLoad?: boolean;
 };
 
-export default function ProjectLivePreview({ href, title, fallback }: Props) {
+export default function ProjectLivePreview({ href, title, fallback, activateOnLoad = false }: Props) {
   const containerRef = useRef<HTMLDivElement>(null);
   const activateRef = useRef<HTMLButtonElement>(null);
   /*
@@ -157,7 +159,10 @@ export default function ProjectLivePreview({ href, title, fallback }: Props) {
               site cannot redirect the portfolio out from under the visitor.
             */
             sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-modals"
-            onLoad={() => setPhase("ready")}
+            onLoad={() => {
+              setPhase("ready");
+              if (activateOnLoad) setIsActive(true);
+            }}
             style={{
               opacity: phase === "ready" ? 1 : 0,
               transition: "opacity 400ms ease",
@@ -179,7 +184,7 @@ export default function ProjectLivePreview({ href, title, fallback }: Props) {
             className="absolute inset-0 z-10 h-full w-full cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--foreground)]"
           >
             <span className="sr-only">
-              Activate the interactive preview of {title}
+              Run the interactive sandbox preview of {title}
             </span>
           </button>
         ) : null}
@@ -190,7 +195,7 @@ export default function ProjectLivePreview({ href, title, fallback }: Props) {
         aria-live="polite"
         className="type-eyebrow mt-3 text-[var(--text-faint)]"
       >
-        {isActive ? "Interactive · click away to release" : "Click to interact"}
+        {isActive ? "Running · click outside to release" : "Click to Run"}
       </figcaption>
     </figure>
   );
