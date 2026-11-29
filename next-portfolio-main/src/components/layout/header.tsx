@@ -7,8 +7,7 @@ import { usePathname } from "next/navigation";
 import ThemeToggle from "@/components/ui/theme-toggle";
 import { links } from "@/lib/data";
 
-const RESUME_HREF =
-  "/resume.pdf";
+const PROFILE_HREF = "https://codolio.com/profile/gAOkiraq";
 
 /**
  * Site header.
@@ -53,7 +52,7 @@ export default function Header() {
           */}
           <Link
             href="/"
-            aria-label="[YOUR_NAME], home"
+            aria-label="Diksha Anand, home"
             className="relative flex h-16 w-[50px] shrink-0 items-center sm:w-[57px]"
           >
             {/* 75% of the row height, full width, centred by the auto margins
@@ -139,12 +138,12 @@ export default function Header() {
               page itself. Losing a nav destination would cost more.
             */}
             <Link
-              href={RESUME_HREF}
+              href={PROFILE_HREF}
               target="_blank"
               rel="noopener noreferrer"
               className="hidden min-h-9 shrink-0 items-center rounded-md border border-border px-3 type-button text-foreground transition-colors hover:bg-accent sm:flex"
             >
-              Résumé
+              Codolio
             </Link>
 
             <ThemeToggle />
