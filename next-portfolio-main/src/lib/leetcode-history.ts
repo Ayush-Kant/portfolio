@@ -31,9 +31,28 @@ const label = new Intl.DateTimeFormat("en", {
   timeZone: "UTC",
 });
 
-export const leetcodeRangeLabel = `${label.format(
-  new Date(`${snapshot.range.start}T00:00:00Z`),
-)} — ${label.format(new Date(`${snapshot.range.end}T00:00:00Z`))}`;
+const parseSnapshotDate = (value: string): Date | null => {
+  if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(value)) return null;
+
+  const date = new Date(`${value}T00:00:00Z`);
+
+  if (
+    Number.isNaN(date.getTime()) ||
+    date.toISOString().slice(0, 10) !== value
+  ) {
+    return null;
+  }
+
+  return date;
+};
+
+const rangeStart = parseSnapshotDate(snapshot.range.start);
+const rangeEnd = parseSnapshotDate(snapshot.range.end);
+
+export const leetcodeRangeLabel =
+  rangeStart && rangeEnd
+    ? `${label.format(rangeStart)} — ${label.format(rangeEnd)}`
+    : "LeetCode history not configured";
 
 export const leetcodeHistory: ContributionCalendar = {
   total: snapshot.totals.submissions,
