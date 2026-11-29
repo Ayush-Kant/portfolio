@@ -1,22 +1,13 @@
 import {
-  SiClerk,
   SiExpress,
-  SiFramer,
-  SiGooglecalendar,
-  SiMediapipe,
   SiMongodb,
-  SiNextdotjs,
   SiNodedotjs,
-  SiPostgresql,
-  SiPrisma,
   SiPython,
   SiReact,
   SiRedis,
-  SiSupabase,
   SiTailwindcss,
   SiTypescript,
   SiVercel,
-  SiZoom,
 } from "react-icons/si";
 
 export const links = [
@@ -36,58 +27,49 @@ export const sections = [
 
 /** Compact identity metadata beside the hero. */
 export const identityMeta = [
-  { label: "Based in", value: "[YOUR_LOCATION]" },
+  { label: "Focus", value: "Backend Engineering · Applied AI" },
   { label: "Timezone", value: "IST · UTC+5:30", mono: true },
-  { label: "Now", value: "[CURRENT_ROLE_OR_FOCUS]" },
+  { label: "Now", value: "B.Tech. CSE · Class of 2027" },
 ] as const;
 
 export const socialLinks = [
-  { label: "GitHub", href: "https://github.com/[GITHUB_USERNAME]" },
-  { label: "LinkedIn", href: "https://linkedin.com/in/[LINKEDIN_USERNAME]" },
-  { label: "Peerlist", href: "https://peerlist.io/[PEERLIST_USERNAME]" },
-  { label: "X", href: "https://x.com/[X_USERNAME]" },
-  { label: "LeetCode", href: "https://leetcode.com/u/[LEETCODE_USERNAME]/" },
-  { label: "Email", href: "mailto:[YOUR_EMAIL]" },
+  { label: "GitHub", href: "https://github.com/dikshaforsure" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/diksha-anand-b46739303/" },
+  { label: "Codolio", href: "https://codolio.com/profile/gAOkiraq" },
+  { label: "Email", href: "mailto:dikshaax3@gmail.com" },
+  { label: "Phone", href: "tel:+919334212799" },
 ] as const;
 
 export const myProjects = [
-  { title: "[PROJECT_1_NAME]", shortTitle: "[PROJECT_1_SHORT_NAME]", summary: "[PROJECT_1_SUMMARY]", stack: "[PROJECT_1_TECH_STACK]", outcome: "[PROJECT_1_OUTCOME]", flagship: 1, points: ["[PROJECT_1_HIGHLIGHT_1]", "[PROJECT_1_HIGHLIGHT_2]", "[PROJECT_1_HIGHLIGHT_3]"], href: "https://[PROJECT_1_LIVE_URL]", repoHref: "https://github.com/[GITHUB_USERNAME]/[PROJECT_1_REPOSITORY]", featured: true, tags: [{ id: 1, name: "Next.js", icon: SiNextdotjs }, { id: 2, name: "TypeScript", icon: SiTypescript }, { id: 3, name: "Node.js", icon: SiNodedotjs }, { id: 4, name: "PostgreSQL", icon: SiPostgresql }] },
-  { title: "[PROJECT_2_NAME]", shortTitle: "[PROJECT_2_SHORT_NAME]", summary: "[PROJECT_2_SUMMARY]", stack: "[PROJECT_2_TECH_STACK]", outcome: "[PROJECT_2_OUTCOME]", flagship: 2, points: ["[PROJECT_2_HIGHLIGHT_1]", "[PROJECT_2_HIGHLIGHT_2]", "[PROJECT_2_HIGHLIGHT_3]"], href: "https://[PROJECT_2_LIVE_URL]", repoHref: "https://github.com/[GITHUB_USERNAME]/[PROJECT_2_REPOSITORY]", featured: true, tags: [{ id: 1, name: "React", icon: SiReact }, { id: 2, name: "TypeScript", icon: SiTypescript }, { id: 3, name: "Node.js", icon: SiNodedotjs }, { id: 4, name: "Redis", icon: SiRedis }] },
   {
-    title: "Vector-IDE",
-    shortTitle: "Vector-IDE",
+    title: "Vector IDE",
+    shortTitle: "Vector IDE",
     summary:
-      "An AI-assisted, browser-based development environment that turns natural-language requests into real project file operations through a LangGraph coding agent.",
+      "An AI-assisted browser IDE that combines a multi-service development workspace with a LangGraph agent for natural-language code changes.",
     stack:
-      "React · Vite · Redux Toolkit · Express · MongoDB · Redis · LangChain · LangGraph · OpenRouter · Monaco Editor · xterm.js · Socket.IO · node-pty · Razorpay",
+      "LangGraph · React · Node.js · Express · MongoDB · Redis · Socket.IO · Monaco Editor · xterm.js · Firebase · Razorpay",
     outcome:
-      "A unified coding workspace combining AI-assisted file editing, a browser editor, terminal, preview, and credit-based usage.",
+      "A deployed browser-based development environment with AI-assisted file operations, an editor, terminal, and live preview.",
     points: [
-      "Designed a service-oriented backend with an API gateway and separate authentication, project, file, AI, terminal, and payment services.",
-      "Built a LangGraph agent with six schema-validated tools to inspect project trees, read files, create folders/files, update files, and delete files through the file service.",
-      "Streamed AI progress and file-operation events to the React client over Server-Sent Events, allowing the workspace to display execution progress and refresh the file explorer.",
-      "Implemented Firebase Google sign-in with backend ID-token verification and Redis-backed, HTTP-only application sessions; stored user, project, file, and payment records in MongoDB.",
-      "Integrated Monaco Editor, an interactive terminal using xterm.js, Socket.IO and node-pty, a lightweight HTML/CSS/JavaScript iframe preview, and Razorpay-based credit purchases."
+      "Integrated Monaco Editor and xterm.js to provide browser-based code editing, execution, and terminal workflows.",
+      "Designed a stateful LangGraph workflow to orchestrate agent tasks and tool calls for LLM-driven code generation in the IDE.",
+      "Developed a service-oriented backend with an API gateway and separate authentication, project, file, AI, terminal, and payment services.",
+      "Added Redis-backed sessions, MongoDB persistence, Firebase Authentication, Socket.IO/SSE communication, and credit billing.",
     ],
-    href: "#",
-    repoHref: "https://github.com/Ayush-Kant/Vector-IDE",
+    href: "https://d1wa0scm259ped.cloudfront.net/",
+    repoHref: "https://github.com/dikshaforsure/Vector-IDE",
     featured: true,
-    flagship: 3,
+    flagship: 1,
     tags: [
       { id: 1, name: "React", icon: SiReact },
-      { id: 2, name: "Vite", icon: SiReact },
-      { id: 3, name: "Redux Toolkit", icon: SiReact },
-      { id: 4, name: "Node.js", icon: SiNodedotjs },
-      { id: 5, name: "Express.js", icon: SiExpress },
-      { id: 6, name: "MongoDB", icon: SiMongodb },
-      { id: 7, name: "Redis", icon: SiRedis },
-      { id: 8, name: "LangChain", icon: SiNodedotjs },
-      { id: 9, name: "LangGraph", icon: SiNodedotjs },
-      { id: 10, name: "Monaco Editor", icon: SiTypescript },
-      { id: 11, name: "Socket.IO", icon: SiReact },
-      { id: 12, name: "node-pty", icon: SiTypescript },
-      { id: 13, name: "Razorpay", icon: SiVercel }
-    ]
+      { id: 2, name: "LangGraph", icon: SiPython },
+      { id: 3, name: "Node.js", icon: SiNodedotjs },
+      { id: 4, name: "Express.js", icon: SiExpress },
+      { id: 5, name: "MongoDB", icon: SiMongodb },
+      { id: 6, name: "Redis", icon: SiRedis },
+      { id: 7, name: "Socket.IO", icon: SiReact },
+      { id: 8, name: "Monaco Editor", icon: SiTypescript },
+    ],
   },
   {
     title: "PostPilot",
@@ -103,12 +85,12 @@ export const myProjects = [
       "Implemented AI post generation through Groq with Gemini fallback, structured post and image-prompt output, selectable writing tones, and optional Stability AI image generation; generated media is uploaded to Cloudinary.",
       "Integrated Zernio OAuth connection and account synchronization so users can connect supported social platforms and manage the accounts linked to their PostPilot workspace.",
       "Designed MongoDB models and protected API routes for users, connected accounts, generated content, scheduled posts, and activity records, using bcrypt password hashing and JWT-based authentication.",
-      "Implemented a node-cron publishing worker that checks due posts every minute, resolves the user's connected platform accounts, submits publishing requests through Zernio, and updates post status and activity records."
+      "Implemented a node-cron publishing worker that checks due posts every minute, resolves the user's connected platform accounts, submits publishing requests through Zernio, and updates post status and activity records.",
     ],
     href: "https://post-pilot-six-beta.vercel.app/",
     repoHref: "https://github.com/dikshaforsure/PostPilot",
     featured: true,
-    flagship: 4,
+    flagship: 3,
     tags: [
       { id: 1, name: "React", icon: SiReact },
       { id: 2, name: "TypeScript", icon: SiTypescript },
@@ -116,10 +98,9 @@ export const myProjects = [
       { id: 4, name: "Express.js", icon: SiExpress },
       { id: 5, name: "MongoDB", icon: SiMongodb },
       { id: 6, name: "Groq", icon: SiPython },
-      { id: 7, name: "Gemini", icon: SiGooglecalendar },
-      { id: 8, name: "Cloudinary", icon: SiVercel },
-      { id: 9, name: "Zernio", icon: SiVercel }
-    ]
+      { id: 7, name: "Cloudinary", icon: SiVercel },
+      { id: 8, name: "Tailwind CSS", icon: SiTailwindcss },
+    ],
   },
   {
     title: "RepoGPT",
@@ -131,26 +112,42 @@ export const myProjects = [
     outcome:
       "A deployed codebase Q&A tool with configurable retrieval depth, streamed answers, and source-file references.",
     points: [
-      "Built a GitHub ingestion pipeline that parses repository and branch URLs, fetches supported source and documentation files through LlamaIndex's GitHub reader, and converts them into documents for indexing.",
-      "Implemented a retrieval-augmented generation workflow using LlamaIndex VectorStoreIndex and the locally loaded BAAI/bge-small-en-v1.5 Hugging Face embedding model, keeping document embeddings local after the model download.",
-      "Integrated Groq-hosted LLM answer synthesis with a custom QA prompt that grounds responses in retrieved repository excerpts and instructs the model to acknowledge missing evidence rather than guess.",
+      "Built a RAG pipeline that ingests GitHub repositories, embeds supported files locally with BAAI/bge-small-en-v1.5, and retrieves code context for Groq-generated answers via LlamaIndex.",
+      "Implemented a bring-your-own-key workflow, allowing users to provide a Groq API key and GitHub token for repository indexing and answer generation.",
       "Added configurable top-k retrieval, streamed answer rendering, source-file path display, chat history in Streamlit session state, and Markdown answer downloads.",
-      "Used Streamlit resource caching for the embedding model, repository documents, and vector index; compared retrieval at top-k values of 2, 5, and 10, recording observed answer and source-path differences, and documented cache behavior, the in-memory index lifecycle, provider data-sharing, and security limitations."
+      "Used Streamlit resource caching for the embedding model, repository documents, and vector index; compared retrieval at top-k values of 2, 5, and 10 and documented the in-memory index lifecycle and provider data-sharing considerations.",
     ],
     href: "https://repogpt-n58ndw9ykzbamjjtayaza8.streamlit.app/",
     repoHref: "https://github.com/dikshaforsure/RepoGPT",
     featured: true,
-    flagship: 5,
+    flagship: 2,
     tags: [
       { id: 1, name: "Python", icon: SiPython },
-      { id: 2, name: "Streamlit", icon: SiReact },
-      { id: 3, name: "LlamaIndex", icon: SiReact },
-      { id: 4, name: "Hugging Face", icon: SiReact },
-      { id: 5, name: "Groq", icon: SiReact },
-      { id: 6, name: "RAG", icon: SiReact },
-      { id: 7, name: "GitHub API", icon: SiVercel },
-      { id: 8, name: "NLTK", icon: SiPython }
-    ]
+      { id: 2, name: "Streamlit", icon: SiPython },
+      { id: 3, name: "LlamaIndex", icon: SiPython },
+      { id: 4, name: "Hugging Face", icon: SiPython },
+      { id: 5, name: "Groq", icon: SiPython },
+      { id: 6, name: "RAG", icon: SiPython },
+    ],
   },
-  { title: "[PROJECT_5_NAME]", points: ["[PROJECT_5_HIGHLIGHT_1]", "[PROJECT_5_HIGHLIGHT_2]", "[PROJECT_5_HIGHLIGHT_3]"], href: "#", repoHref: "https://github.com/[GITHUB_USERNAME]/[PROJECT_5_REPOSITORY]", tags: [{ id: 1, name: "React", icon: SiReact }, { id: 2, name: "Tailwind CSS", icon: SiTailwindcss }] },
+] as const;
+
+export const publication = {
+  title: "Rage vs Reason",
+  attribution: "First author · IEEE CICN 2026",
+  href: "https://doi.org/10.1109/CICN70047.2026.11594384",
+  description:
+    "A comparative NLP study of negative Steam reviews across three games.",
+  findings: [
+    "Annotated 1,001 negative Steam reviews across three games.",
+    "Benchmarked TF-IDF + Linear SVM (82.1% accuracy) against zero-shot BART (59%) and few-shot FLAN-T5 (54%).",
+  ],
+} as const;
+
+export const achievements = [
+  "Selected for the IIT Madras Summer Research Fellowship Program among 10,000+ applicants.",
+  "Grand Finalist, Smart India Hackathon 2024.",
+  "Winner, Technovate Grand Ideas Challenge by INAE NRF.",
+  "Solved 400+ DSA problems across multiple coding platforms.",
+  "Leadership: Secretary, IEEE Student Chapter; Co-Lead, Data Science & AI Community, CodeForge, NIAMT.",
 ] as const;
