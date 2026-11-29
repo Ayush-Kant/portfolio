@@ -11,12 +11,12 @@ const GITHUB_HREF = "https://github.com/[GITHUB_USERNAME]";
 export const metadata: Metadata = {
   title: "Projects",
   description:
-    "Selected engineering work — an AI voice interview coach, a browser-native gesture CAPTCHA, a timezone-aware scheduling platform, and other shipped tools.",
+    "Selected engineering work across full-stack applications, AI-assisted developer tooling, and browser-based systems.",
   alternates: { canonical: "/projects" },
   openGraph: {
     title: "Projects | [YOUR_NAME]",
     description:
-      "Selected engineering work — AI voice pipelines, computer-vision CAPTCHA, finance and scheduling systems, and developer tooling.",
+      "Full-stack applications, AI-assisted development workflows, backend services, and developer tools.",
     url: "/projects",
   },
 };
@@ -68,9 +68,9 @@ export default function ProjectsPage() {
         {/*
           Two columns throughout, with the preview changing sides each time:
 
-            [PROJECT_1]       text | preview
-            [PROJECT_2]   preview | text
-            [PROJECT_3]         text | preview
+            Featured project       text | preview
+            Featured project   preview | text
+            Featured project         text | preview
 
           The alternation is what keeps three consecutive splits from reading
           as a repeated template — the eye tracks the switch rather than
