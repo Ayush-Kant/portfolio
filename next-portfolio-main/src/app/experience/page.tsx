@@ -7,16 +7,13 @@ import { experiences } from "@/lib/experience";
 
 export const metadata: Metadata = {
   title: "Experience",
-  /* Was "real-time media and inference infrastructure for warehouse
-     monitoring" — that work ships as the Vision Intelligence Engine now, and
-     the description made no mention of the ERP delivery or the SEO layer. */
   description:
-    "Software engineering in production — an agentic storefront builder with a proposal-and-approval safety model, a multi-tenant SEO intelligence layer, real-time media and GPU inference, and 15+ merged pull requests on a live ERP.",
+    "Backend and full-stack software engineering experience at UptoSkills and IIT Madras, spanning REST APIs, real-time collaboration, Bayesian Knowledge Tracing, and retrieval-augmented learning tools.",
   alternates: { canonical: "/experience" },
   openGraph: {
-    title: "Experience | Vishesh Tripathi",
+    title: "Experience | Diksha Anand",
     description:
-      "Software engineering in production — AI systems architecture, typed tool calling, multi-tenant backends, real-time media pipelines and shipped ERP work.",
+      "Backend engineering, real-time collaboration, applied AI research, and educational technology.",
     url: "/experience",
   },
 };
@@ -70,7 +67,7 @@ export default function ExperiencePage() {
 
         <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
           <a
-            href="mailto:work.vishesh12.05@gmail.com"
+            href="mailto:dikshaax3@gmail.com"
             className="inline-flex min-h-11 items-center justify-center rounded-md bg-primary px-6 type-button text-primary-foreground transition hover:opacity-90 active:scale-[0.98]"
           >
             Email me
