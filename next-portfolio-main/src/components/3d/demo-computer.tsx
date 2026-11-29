@@ -337,7 +337,7 @@ export const DemoComputer: React.FC<DemoComputerProps> = (props) => {
           break;
         case "material_13":
           /*
-            Screen panel. The map and emissive are owned by the portrait effect
+            Screen panel. The map and emissive are owned by the generated texture effect
             above; the optical response is set here because the block before
             this switch applies envMapIntensity 1.45 to every material, which
             let the HDR reflect across the display at full strength.
