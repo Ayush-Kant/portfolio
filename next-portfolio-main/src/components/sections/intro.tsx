@@ -38,12 +38,12 @@ export default function Intro() {
             */}
             <h1 className="type-display mt-7 text-foreground">
               <span className="sr-only">
-                [YOUR_NAME] — {ROLE_FULL}
+                Diksha Anand — {ROLE_FULL}
               </span>
               <span aria-hidden="true">
                 <TextType
                   as="span"
-                  text="[YOUR_NAME]"
+                  text="Diksha Anand"
                   typingSpeed={50}
                   pauseDuration={2400}
                   showCursor
@@ -74,13 +74,13 @@ export default function Intro() {
 
             <div className="type-body mt-6 space-y-3 text-foreground">
               <p className="type-prose">
-                Hey, I&rsquo;m [YOUR_NAME], a [YOUR_PRIMARY_ROLE] focused on [YOUR_SPECIALIZATION].
+                Hey, I&rsquo;m Diksha Anand, a 2027 Computer Science and Engineering candidate at NIAMT Ranchi.
               </p>
               <p className="type-prose">
-                [YOUR_SHORT_BIO]. Highlight your strongest engineering skills, domains, and the kinds of systems you build.
+                I build backend and full-stack applications, real-time systems, and AI-powered developer tools using Node.js, Express.js, PostgreSQL, React, LangGraph, and RAG.
               </p>
               <p className="type-prose">
-                [OPTIONAL_SECOND_BIO_PARAGRAPH]
+                I have backend development and applied AI research experience, and I am the first author of an NLP paper published at IEEE CICN 2026.
               </p>
               <p className="type-prose text-muted-foreground">
                 <span className="text-foreground">Open to work:</span>{" "}
@@ -89,7 +89,7 @@ export default function Intro() {
                 {/* Same decoration treatment as inline links in long-form
                     posts (see styles/mdx.css), so the two read as one system. */}
                 <a
-                  href="mailto:[YOUR_EMAIL]"
+                  href="mailto:dikshaax3@gmail.com"
                   className="text-foreground underline decoration-border underline-offset-4 transition-colors hover:text-primary hover:decoration-primary"
                 >
                   Let&rsquo;s talk.
