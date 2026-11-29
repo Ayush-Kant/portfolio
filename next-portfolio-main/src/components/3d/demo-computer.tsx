@@ -111,7 +111,7 @@ export const DemoComputer: React.FC<DemoComputerProps> = (props) => {
     return texture;
   }, []);
 
-    const maxAnisotropy = useThree((state) => state.gl.capabilities.getMaxAnisotropy());
+  const maxAnisotropy = useThree((state) => state.gl.capabilities.getMaxAnisotropy());
 
   // Minute resolution, like an OS clock. Ticking per second would mean a full
   // texture upload every second for a digit almost nobody reads.
@@ -171,9 +171,8 @@ export const DemoComputer: React.FC<DemoComputerProps> = (props) => {
   }, []);
 
   /*
-    The wallpaper is composited rather than loaded flat: the portrait sits on
-    the right of the source, so the empty left half carries a live clock. Baking
-    a time into the JPEG would freeze it at whatever moment the file was made.
+    The generated wallpaper is composited with a live clock and date.
+    This keeps the laptop screen personalized without a static photo asset.
   */
   const screenTexture = useMemo(() => {
     const image = baseTexture.image as HTMLCanvasElement | undefined;
@@ -273,7 +272,7 @@ export const DemoComputer: React.FC<DemoComputerProps> = (props) => {
 
     // Colour space, orientation and filtering are set on the composite itself.
     wallpaper.map = screenTexture;
-    // White base so the portrait's own colours come through unmodulated.
+    // White base so the generated nameplate colors come through unchanged.
     wallpaper.color.setScalar(1);
     /*
       Lit from within so it reads as a powered display, kept under Bloom's 0.8
@@ -337,7 +336,7 @@ export const DemoComputer: React.FC<DemoComputerProps> = (props) => {
           break;
         case "material_13":
           /*
-            Screen panel. The map and emissive are owned by the generated texture effect
+            Screen panel. The map and emissive are assigned from the generated screen texture above
             above; the optical response is set here because the block before
             this switch applies envMapIntensity 1.45 to every material, which
             let the HDR reflect across the display at full strength.
