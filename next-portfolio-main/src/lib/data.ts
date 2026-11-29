@@ -88,6 +88,34 @@ export const myProjects = [
       { id: 13, name: "Razorpay", icon: SiVercel }
     ]
   },
-  { title: "[PROJECT_4_NAME]", points: ["[PROJECT_4_HIGHLIGHT_1]", "[PROJECT_4_HIGHLIGHT_2]", "[PROJECT_4_HIGHLIGHT_3]"], href: "#", repoHref: "https://github.com/[GITHUB_USERNAME]/[PROJECT_4_REPOSITORY]", tags: [{ id: 1, name: "React", icon: SiReact }, { id: 2, name: "Node.js", icon: SiNodedotjs }, { id: 3, name: "MongoDB", icon: SiMongodb }, { id: 4, name: "Redis", icon: SiRedis }] },
+  {
+    title: "RepoGPT",
+    shortTitle: "RepoGPT",
+    summary:
+      "A Streamlit-based RAG application that lets developers explore GitHub repositories through natural-language questions, retrieving relevant code context and generating source-aware explanations.",
+    stack:
+      "Python · Streamlit · LlamaIndex · Hugging Face · BAAI/bge-small-en-v1.5 · Groq · GitHub API · python-dotenv · NLTK",
+    outcome:
+      "A deployed codebase Q&A tool with configurable retrieval depth, streamed answers, and source-file references.",
+    points: [
+      "Built a GitHub ingestion pipeline that parses repository and branch URLs, fetches supported source and documentation files through LlamaIndex's GitHub reader, and converts them into documents for indexing.",
+      "Implemented a retrieval-augmented generation workflow using LlamaIndex VectorStoreIndex and the locally loaded BAAI/bge-small-en-v1.5 Hugging Face embedding model, keeping document embeddings local after the model download.",
+      "Integrated Groq-hosted LLM answer synthesis with a custom QA prompt that grounds responses in retrieved repository excerpts and instructs the model to acknowledge missing evidence rather than guess.",
+      "Added configurable top-k retrieval, streamed answer rendering, source-file path display, chat history in Streamlit session state, and Markdown answer downloads.",
+      "Used Streamlit resource caching for the embedding model, repository documents, and vector index; tested retrieval at different top-k values and documented cache invalidation, in-memory index lifecycle, provider data-sharing, and security limitations."
+    ],
+    href: "https://repogpt-n58ndw9ykzbamjjtayaza8.streamlit.app/",
+    repoHref: "https://github.com/dikshaforsure/RepoGPT",
+    tags: [
+      { id: 1, name: "Python", icon: SiTypescript },
+      { id: 2, name: "Streamlit", icon: SiReact },
+      { id: 3, name: "LlamaIndex", icon: SiReact },
+      { id: 4, name: "Hugging Face", icon: SiReact },
+      { id: 5, name: "Groq", icon: SiReact },
+      { id: 6, name: "RAG", icon: SiReact },
+      { id: 7, name: "GitHub API", icon: SiVercel },
+      { id: 8, name: "NLTK", icon: SiPython }
+    ]
+  },
   { title: "[PROJECT_5_NAME]", points: ["[PROJECT_5_HIGHLIGHT_1]", "[PROJECT_5_HIGHLIGHT_2]", "[PROJECT_5_HIGHLIGHT_3]"], href: "#", repoHref: "https://github.com/[GITHUB_USERNAME]/[PROJECT_5_REPOSITORY]", tags: [{ id: 1, name: "React", icon: SiReact }, { id: 2, name: "Tailwind CSS", icon: SiTailwindcss }] },
 ] as const;
