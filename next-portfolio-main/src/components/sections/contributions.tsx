@@ -19,7 +19,7 @@ import {
 // import ContributionHistoryChart from "@/components/ui/contribution-history";
 // import { getGithubHistory } from "@/lib/contributions";
 
-const GITHUB_LOGIN = process.env.GITHUB_USERNAME ?? "[GITHUB_USERNAME]";
+const GITHUB_LOGIN = process.env.GITHUB_USERNAME ?? "dikshaforsure";
 
 function Panel({
   label,
@@ -102,7 +102,7 @@ function Panel({
  * look like a live feed that went quiet.
  */
 export default async function Contributions() {
-  const github = process.env.GITHUB_USERNAME ? await getGithubCalendar(GITHUB_LOGIN) : null;
+  const github = await getGithubCalendar(GITHUB_LOGIN);
 
   if (!github) return null;
 
