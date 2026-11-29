@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { posts } from "#site/content";
 
-import { ROLE_PRIMARY, ROLE_SECONDARY } from "@/lib/site";
+import { ROLE_PRIMARY, ROLE_SECONDARY, SITE_NAME, SITE_URL } from "@/lib/site";
 import BuildNotes from "@/components/sections/build-notes";
 import Contact from "@/components/sections/contact";
 import Contributions from "@/components/sections/contributions";
@@ -11,7 +11,7 @@ import Education from "@/components/sections/education";
 import Experience from "@/components/sections/experience";
 import Skills from "@/components/sections/skills";
 
-const siteUrl = "https://www.vtcodecraft.in";
+const siteUrl = SITE_URL;
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -20,28 +20,28 @@ export const metadata: Metadata = {
 const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
-  name: "Vishesh Tripathi",
+  name: SITE_NAME,
   url: siteUrl,
   image: `${siteUrl}/images/profile.png`,
   /* schema.org allows repeated values for jobTitle, so the two roles go in
      as separate strings rather than one slash-joined label a parser would
      have to split. */
   jobTitle: [ROLE_PRIMARY, ROLE_SECONDARY],
-  email: "mailto:work.vishesh12.05@gmail.com",
+  email: "mailto:[YOUR_EMAIL]",
   sameAs: [
-    "https://github.com/VTCodeCraft",
-    "https://x.com/VTCodeCraft_",
-    "https://linkedin.com/in/vishesh-tripathi-6b6a41213",
-    "https://leetcode.com/u/VTCodeCraft/",
+    "https://github.com/[GITHUB_USERNAME]",
+    "https://x.com/[X_USERNAME]",
+    "https://linkedin.com/in/[LINKEDIN_USERNAME]",
+    "https://leetcode.com/u/[LEETCODE_USERNAME]/",
   ],
 };
 
 const websiteJsonLd = {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  name: "VTCodeCraft",
+  name: SITE_NAME,
   url: siteUrl,
-  author: { "@type": "Person", name: "Vishesh Tripathi" },
+  author: { "@type": "Person", name: SITE_NAME },
 };
 
 export default function Home() {
