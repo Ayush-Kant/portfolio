@@ -1,16 +1,12 @@
+"use client";
+
+import { useState } from "react";
+
 import type { ProjectView } from "@/lib/projects";
 
 import ProjectLinks from "./project-links";
+import ProjectLivePreview from "./project-live-preview";
 
-/**
- * The full archive, denser than the featured section.
- *
- * Rows, not cards: six bordered boxes stacked vertically would be six
- * containers competing with each other, and the elevation would communicate
- * nothing since every row has equal standing. A single hairline between rows
- * does the same grouping work and leaves the project names as the only thing
- * with visual weight.
- */
 export default function ProjectArchive({
   projects,
 }: {
@@ -44,16 +40,66 @@ export default function ProjectArchive({
               </p>
             </div>
 
-            {/* Below lg this sits under the summary; the eyebrow's tracking
-                keeps it reading as metadata rather than as a second sentence. */}
             <p className="type-eyebrow leading-[1.9] text-[var(--text-subtle)]">
               {project.stack.join("  ·  ")}
             </p>
 
             <ProjectLinks project={project} className="lg:justify-end" />
           </div>
+
+          {project.liveHref ? (
+            <ProjectSandbox project={project} />
+          ) : null}
         </li>
       ))}
     </ol>
+  );
+}
+
+function ProjectSandbox({ project }: { project: ProjectView }) {
+  const [isOpen, setIsOpen] = useState(false);
+
+  if (!project.liveHref) return null;
+
+  const panelId = `project-sandbox-${project.slug}`;
+
+  return (
+    <div className="pb-6 pl-0 lg:pl-10">
+      <button
+        type="button"
+        aria-expanded={isOpen}
+        aria-controls={panelId}
+        onClick={() => setIsOpen((current) => !current)}
+        className="inline-flex min-h-10 items-center gap-2 rounded-md border border-border px-4 type-eyebrow text-foreground transition-colors hover:border-primary hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--foreground)]"
+      >
+        <span aria-hidden>{isOpen ? "−" : "▶"}</span>
+        {isOpen ? "Close sandbox" : "Click to Run"}
+      </button>
+
+      {isOpen ? (
+        <div id={panelId} className="mt-4 max-w-4xl">
+          <ProjectLivePreview
+            href={project.liveHref}
+            title={project.title}
+            activateOnLoad
+            fallback={
+              <div className="rounded-lg border border-border bg-[var(--surface-glass)] p-6">
+                <p className="type-body text-muted-foreground">
+                  This project could not be opened inside the embedded sandbox.
+                </p>
+                <a
+                  href={project.liveHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="type-eyebrow mt-3 inline-flex min-h-10 items-center text-foreground underline underline-offset-4"
+                >
+                  Open live project ↗
+                </a>
+              </div>
+            }
+          />
+        </div>
+      ) : null}
+    </div>
   );
 }
