@@ -55,19 +55,29 @@ export default function SelectedWork() {
                     Stretched link: the whole row is the primary target, while
                     the repo link below stays independently clickable.
                   */}
-                  <Link
-                    href={project.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="after:absolute after:inset-0 after:content-['']"
-                  >
-                    {project.shortTitle}
-                  </Link>
+                  {project.href !== "#" ? (
+                    <Link
+                      href={project.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="after:absolute after:inset-0 after:content-['']"
+                    >
+                      {project.shortTitle}
+                    </Link>
+                  ) : (
+                    project.shortTitle
+                  )}
                 </h3>
 
-                <span className="type-eyebrow shrink-0 tracking-[0.16em] text-muted-foreground transition-colors group-hover:text-primary">
-                  Live ↗
-                </span>
+                {project.href !== "#" ? (
+                  <span className="type-eyebrow shrink-0 tracking-[0.16em] text-muted-foreground transition-colors group-hover:text-primary">
+                    Live ↗
+                  </span>
+                ) : (
+                  <span className="type-eyebrow shrink-0 tracking-[0.16em] text-muted-foreground">
+                    Source available
+                  </span>
+                )}
               </div>
 
               <p className="type-prose mt-2.5 type-body text-muted-foreground">
