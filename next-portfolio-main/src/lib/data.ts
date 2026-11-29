@@ -9,6 +9,7 @@ import {
   SiNodedotjs,
   SiPostgresql,
   SiPrisma,
+  SiPython,
   SiReact,
   SiRedis,
   SiSupabase,
@@ -107,7 +108,7 @@ export const myProjects = [
     href: "https://repogpt-n58ndw9ykzbamjjtayaza8.streamlit.app/",
     repoHref: "https://github.com/dikshaforsure/RepoGPT",
     tags: [
-      { id: 1, name: "Python", icon: SiTypescript },
+      { id: 1, name: "Python", icon: SiPython },
       { id: 2, name: "Streamlit", icon: SiReact },
       { id: 3, name: "LlamaIndex", icon: SiReact },
       { id: 4, name: "Hugging Face", icon: SiReact },
