@@ -28,18 +28,18 @@ export default function Contact() {
 
           <div className="mt-7 flex flex-col items-stretch gap-2.5 sm:flex-row sm:items-center">
             <a
-              href="mailto:[YOUR_EMAIL]"
+              href="mailto:dikshaax3@gmail.com"
               className="inline-flex min-h-11 items-center justify-center rounded-md bg-primary px-6 type-button text-primary-foreground transition hover:opacity-90 active:scale-[0.98]"
             >
               Email me
             </a>
             <a
-              href="https://x.com/[X_USERNAME]"
+              href="https://www.linkedin.com/in/diksha-anand-b46739303/"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex min-h-11 items-center justify-center rounded-md border border-border px-6 type-button text-muted-foreground transition hover:border-primary hover:text-foreground active:scale-[0.98]"
             >
-              Connect on X
+              Connect on LinkedIn
             </a>
           </div>
         </div>
