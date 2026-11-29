@@ -5,13 +5,14 @@ import BlogArticleHeader from "@/components/blog/blog-article-header";
 import { MdxContent } from "@/components/blog/mdx-content";
 import RelatedPosts from "@/components/blog/related-posts";
 import { getPost, getRelatedPosts, publishedPosts } from "@/lib/blog";
+import { SITE_URL } from "@/lib/site";
 
 type BlogPostPageProps = {
   params: Promise<{ slug: string }>;
 };
 
 // www is canonical; the bare host 301s to it, so JSON-LD must not point there.
-const siteUrl = "https://your-domain.example";
+const siteUrl = SITE_URL;
 
 export const dynamicParams = false;
 
@@ -73,7 +74,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     url: articleUrl,
     author: {
       "@type": "Person",
-      name: "[YOUR_NAME]",
+      name: "Diksha Anand",
     },
     image: post.cover ? new URL(post.cover, siteUrl).toString() : undefined,
     keywords: post.tags.join(", "),
