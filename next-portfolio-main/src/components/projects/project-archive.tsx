@@ -47,7 +47,7 @@ export default function ProjectArchive({
             <ProjectLinks project={project} className="lg:justify-end" />
           </div>
 
-          {project.liveHref ? (
+          {project.liveHref && !project.featured ? (
             <ProjectSandbox project={project} />
           ) : null}
         </li>
