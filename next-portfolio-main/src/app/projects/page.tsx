@@ -6,7 +6,7 @@ import SectionHeading from "@/components/ui/section-heading";
 import { MotionMountDiv, MotionMountSection } from "@/components/ui/reveal";
 import { allProjects, featuredProjects } from "@/lib/projects";
 
-const GITHUB_HREF = "https://github.com/[GITHUB_USERNAME]";
+const GITHUB_HREF = "https://github.com/dikshaforsure";
 
 export const metadata: Metadata = {
   title: "Projects",
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     "Selected engineering work across full-stack applications, AI-assisted developer tooling, and browser-based systems.",
   alternates: { canonical: "/projects" },
   openGraph: {
-    title: "Projects | [YOUR_NAME]",
+    title: "Projects | Diksha Anand",
     description:
       "Full-stack applications, AI-assisted development workflows, backend services, and developer tools.",
     url: "/projects",
@@ -111,7 +111,7 @@ export default function ProjectsPage() {
 
         <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
           <a
-            href="mailto:[YOUR_EMAIL]"
+            href="mailto:dikshaax3@gmail.com"
             className="inline-flex min-h-11 items-center justify-center rounded-md bg-primary px-6 type-button text-primary-foreground transition hover:opacity-90 active:scale-[0.98]"
           >
             Email me
