@@ -4,8 +4,6 @@ import {
   getGithubCalendar,
   type ContributionCalendar as Calendar,
 } from "@/lib/contributions";
-import {
-} from "@/lib/leetcode-history";
 
 /*
   All-time history chart, parked.
