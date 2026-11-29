@@ -35,128 +35,24 @@ export const sections = [
 
 /** Compact identity metadata beside the hero. */
 export const identityMeta = [
-  { label: "Based in", value: "New Delhi, India" },
+  { label: "Based in", value: "[YOUR_LOCATION]" },
   { label: "Timezone", value: "IST · UTC+5:30", mono: true },
-  { label: "Now", value: "Hyperion Future Tech Ventures Pvt. Ltd. (Gudz)" },
+  { label: "Now", value: "[CURRENT_ROLE_OR_FOCUS]" },
 ] as const;
 
 export const socialLinks = [
-  { label: "GitHub", href: "https://github.com/VTCodeCraft" },
-  { label: "LinkedIn", href: "https://linkedin.com/in/vishesh-tripathi-6b6a41213" },
-  { label: "Peerlist", href: "https://peerlist.io/vtcodecraft" },
-  { label: "X", href: "https://x.com/VTCodeCraft_" },
-  { label: "LeetCode", href: "https://leetcode.com/u/VTCodeCraft/" },
-  { label: "Email", href: "mailto:work.vishesh12.05@gmail.com" },
+  { label: "GitHub", href: "https://github.com/[GITHUB_USERNAME]" },
+  { label: "LinkedIn", href: "https://linkedin.com/in/[LINKEDIN_USERNAME]" },
+  { label: "Peerlist", href: "https://peerlist.io/[PEERLIST_USERNAME]" },
+  { label: "X", href: "https://x.com/[X_USERNAME]" },
+  { label: "LeetCode", href: "https://leetcode.com/u/[LEETCODE_USERNAME]/" },
+  { label: "Email", href: "mailto:[YOUR_EMAIL]" },
 ] as const;
 
 export const myProjects = [
-  {
-    title: "Clutchly - AI Voice Interview Coach",
-    shortTitle: "Clutchly",
-    summary:
-      "An AI interview coach you talk to out loud. It listens, adapts its next question, and remembers what you struggled with last time.",
-    stack: "Deepgram Voice Agent · Vercel AI SDK · Cognee · Prisma",
-    outcome:
-      "Full-duplex speech pipeline with per-stage token and cost tracking.",
-    flagship: 1,
-    points: [
-      "AI voice interview coach with a full-duplex speech pipeline — Deepgram Voice Agent, Nova-3 STT, and Aura-2 TTS.",
-      "Real-time adaptive question generation via the Vercel AI SDK with structured multi-dimensional answer evaluation.",
-      "Long-term semantic graph memory (Cognee Cloud) recalls past weaknesses to personalize sessions, plus per-stage token and cost observability.",
-    ],
-    href: "https://www.clutchly.pro/",
-    repoHref: "https://github.com/VTCodeCraft/interview-memory-agent",
-    featured: true,
-    tags: [
-      { id: 1, name: "Next.js", icon: SiNextdotjs },
-      { id: 2, name: "TypeScript", icon: SiTypescript },
-      { id: 3, name: "Vercel AI SDK", icon: SiVercel },
-      { id: 4, name: "Prisma", icon: SiPrisma },
-      { id: 5, name: "PostgreSQL", icon: SiPostgresql },
-      { id: 6, name: "Clerk", icon: SiClerk },
-    ],
-  },
-  {
-    title: "HumanCaptcha",
-    shortTitle: "HumanCaptcha",
-    summary:
-      "A CAPTCHA you solve with your hands instead of your mouse — hand tracking plus a spatial puzzle a script cannot fake.",
-    stack: "MediaPipe · Canvas API · Zustand · Framer Motion",
-    outcome: "Ships as a drop-in <HumanCaptcha /> React component.",
-    flagship: 2,
-    points: [
-      "Browser-native CAPTCHA replacing mouse-and-keyboard verification with MediaPipe hand-gesture tracking and cognitive puzzles.",
-      "Live camera capture, pinch-based cursor control, and multi-step spatial interaction to resist bot automation.",
-      "Reusable embeddable SDK — a drop-in <HumanCaptcha /> React component with dynamically generated image puzzles.",
-    ],
-    href: "https://human-captcha.vercel.app/",
-    repoHref: "https://github.com/VTCodeCraft/human-captcha",
-    featured: true,
-    tags: [
-      { id: 1, name: "Next.js", icon: SiNextdotjs },
-      { id: 2, name: "TypeScript", icon: SiTypescript },
-      { id: 3, name: "MediaPipe", icon: SiMediapipe },
-      { id: 4, name: "Tailwind CSS", icon: SiTailwindcss },
-      { id: 5, name: "Framer Motion", icon: SiFramer },
-    ],
-  },
-  {
-    title: "EzMeet",
-    /*
-      Third featured slot on the projects route. Of what remains it is the
-      only project with both a live deployment and engineering detail beyond
-      a stack list — the other two entries have no deployment at all.
-
-      Deliberately no `flagship` rank: that field marks the homepage's curated
-      pair, which carry authored shortTitle/summary/stack/outcome copy that
-      this entry does not have. Without a rank it simply sorts last among the
-      featured three.
-    */
-    featured: true,
-    points: [
-      "Full-stack meeting scheduling platform productized from an internship prototype into a production-ready system.",
-      "Timezone-aware UTC slot management with conflict-resolution logic for zero scheduling conflicts across time zones.",
-      "Google Calendar, Google Meet, and Zoom integrations covering end-to-end event creation, availability, and booking.",
-    ],
-    href: "https://ez-meet-xyz.vercel.app/",
-    repoHref: "https://github.com/VTCodeCraft/EzMeet",
-    tags: [
-      { id: 1, name: "React", icon: SiReact },
-      { id: 2, name: "Node.js", icon: SiNodedotjs },
-      { id: 3, name: "Express.js", icon: SiExpress },
-      { id: 4, name: "Supabase", icon: SiSupabase },
-      { id: 5, name: "Google Calendar", icon: SiGooglecalendar },
-      { id: 6, name: "Zoom", icon: SiZoom },
-    ],
-  },
-  {
-    title: "AI Chat Bot",
-    points: [
-      "Real-time chat application with AI integration and live messaging.",
-      "Socket.io powers instant communication and updates.",
-      "Redis handles caching and session management.",
-    ],
-    href: "#",
-    repoHref: "https://github.com/VTCodeCraft/AI-Chat-Bot",
-    tags: [
-      { id: 1, name: "React", icon: SiReact },
-      { id: 2, name: "Node.js", icon: SiNodedotjs },
-      { id: 3, name: "MongoDB", icon: SiMongodb },
-      { id: 4, name: "Redis", icon: SiRedis },
-    ],
-  },
-  {
-    title: "Portfolio Website",
-    points: [
-      "Modern personal portfolio showcasing projects and skills.",
-      "Built with React and Vite for strong performance.",
-      "Focused on smooth animations and a clean UI.",
-    ],
-    href: "#",
-    repoHref: "https://github.com/VTCodeCraft/Portfolio-Website",
-    tags: [
-      { id: 1, name: "React", icon: SiReact },
-      { id: 2, name: "Tailwind", icon: SiTailwindcss },
-    ],
-  },
+  { title: "[PROJECT_1_NAME]", shortTitle: "[PROJECT_1_SHORT_NAME]", summary: "[PROJECT_1_SUMMARY]", stack: "[PROJECT_1_TECH_STACK]", outcome: "[PROJECT_1_OUTCOME]", flagship: 1, points: ["[PROJECT_1_HIGHLIGHT_1]", "[PROJECT_1_HIGHLIGHT_2]", "[PROJECT_1_HIGHLIGHT_3]"], href: "https://[PROJECT_1_LIVE_URL]", repoHref: "https://github.com/[GITHUB_USERNAME]/[PROJECT_1_REPOSITORY]", featured: true, tags: [{ id: 1, name: "Next.js", icon: SiNextdotjs }, { id: 2, name: "TypeScript", icon: SiTypescript }, { id: 3, name: "Node.js", icon: SiNodedotjs }, { id: 4, name: "PostgreSQL", icon: SiPostgresql }] },
+  { title: "[PROJECT_2_NAME]", shortTitle: "[PROJECT_2_SHORT_NAME]", summary: "[PROJECT_2_SUMMARY]", stack: "[PROJECT_2_TECH_STACK]", outcome: "[PROJECT_2_OUTCOME]", flagship: 2, points: ["[PROJECT_2_HIGHLIGHT_1]", "[PROJECT_2_HIGHLIGHT_2]", "[PROJECT_2_HIGHLIGHT_3]"], href: "https://[PROJECT_2_LIVE_URL]", repoHref: "https://github.com/[GITHUB_USERNAME]/[PROJECT_2_REPOSITORY]", featured: true, tags: [{ id: 1, name: "React", icon: SiReact }, { id: 2, name: "TypeScript", icon: SiTypescript }, { id: 3, name: "Node.js", icon: SiNodedotjs }, { id: 4, name: "Redis", icon: SiRedis }] },
+  { title: "[PROJECT_3_NAME]", points: ["[PROJECT_3_HIGHLIGHT_1]", "[PROJECT_3_HIGHLIGHT_2]", "[PROJECT_3_HIGHLIGHT_3]"], href: "https://[PROJECT_3_LIVE_URL]", repoHref: "https://github.com/[GITHUB_USERNAME]/[PROJECT_3_REPOSITORY]", featured: true, tags: [{ id: 1, name: "React", icon: SiReact }, { id: 2, name: "Node.js", icon: SiNodedotjs }, { id: 3, name: "Express.js", icon: SiExpress }, { id: 4, name: "MongoDB", icon: SiMongodb }] },
+  { title: "[PROJECT_4_NAME]", points: ["[PROJECT_4_HIGHLIGHT_1]", "[PROJECT_4_HIGHLIGHT_2]", "[PROJECT_4_HIGHLIGHT_3]"], href: "#", repoHref: "https://github.com/[GITHUB_USERNAME]/[PROJECT_4_REPOSITORY]", tags: [{ id: 1, name: "React", icon: SiReact }, { id: 2, name: "Node.js", icon: SiNodedotjs }, { id: 3, name: "MongoDB", icon: SiMongodb }, { id: 4, name: "Redis", icon: SiRedis }] },
+  { title: "[PROJECT_5_NAME]", points: ["[PROJECT_5_HIGHLIGHT_1]", "[PROJECT_5_HIGHLIGHT_2]", "[PROJECT_5_HIGHLIGHT_3]"], href: "#", repoHref: "https://github.com/[GITHUB_USERNAME]/[PROJECT_5_REPOSITORY]", tags: [{ id: 1, name: "React", icon: SiReact }, { id: 2, name: "Tailwind CSS", icon: SiTailwindcss }] },
 ] as const;
