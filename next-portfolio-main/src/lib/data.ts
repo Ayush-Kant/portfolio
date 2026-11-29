@@ -90,6 +90,38 @@ export const myProjects = [
     ]
   },
   {
+    title: "PostPilot",
+    shortTitle: "PostPilot",
+    summary:
+      "An AI-powered social media publishing platform for generating branded post copy and images, connecting social accounts, and scheduling posts for automated publishing.",
+    stack:
+      "React 19 · TypeScript · Vite · Tailwind CSS · Node.js · Express 5 · MongoDB · Mongoose · Groq · Google Gemini · Stability AI · Cloudinary · Zernio · node-cron · JWT",
+    outcome:
+      "A deployed full-stack social publishing workflow with AI-assisted content creation, connected social accounts, and scheduled post delivery.",
+    points: [
+      "Built a full-stack TypeScript application with a React/Vite client and an Express REST API, separating browser UI, authenticated server operations, persistent data, and third-party integrations.",
+      "Implemented AI post generation through Groq with Gemini fallback, structured post and image-prompt output, selectable writing tones, and optional Stability AI image generation; generated media is uploaded to Cloudinary.",
+      "Integrated Zernio OAuth connection and account synchronization so users can connect supported social platforms and manage the accounts linked to their PostPilot workspace.",
+      "Designed MongoDB models and protected API routes for users, connected accounts, generated content, scheduled posts, and activity records, using bcrypt password hashing and JWT-based authentication.",
+      "Implemented a node-cron publishing worker that checks due posts every minute, resolves the user's connected platform accounts, submits publishing requests through Zernio, and updates post status and activity records."
+    ],
+    href: "https://post-pilot-six-beta.vercel.app/",
+    repoHref: "https://github.com/dikshaforsure/PostPilot",
+    featured: true,
+    flagship: 4,
+    tags: [
+      { id: 1, name: "React", icon: SiReact },
+      { id: 2, name: "TypeScript", icon: SiTypescript },
+      { id: 3, name: "Node.js", icon: SiNodedotjs },
+      { id: 4, name: "Express.js", icon: SiExpress },
+      { id: 5, name: "MongoDB", icon: SiMongodb },
+      { id: 6, name: "Groq", icon: SiPython },
+      { id: 7, name: "Gemini", icon: SiGooglecalendar },
+      { id: 8, name: "Cloudinary", icon: SiVercel },
+      { id: 9, name: "Zernio", icon: SiVercel }
+    ]
+  },
+  {
     title: "RepoGPT",
     shortTitle: "RepoGPT",
     summary:
