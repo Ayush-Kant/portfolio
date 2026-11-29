@@ -14,7 +14,7 @@ const socialLinks = [
 ] as const;
 
 const configuredSocialLinks = socialLinks.filter(
-  (social) => !/\\[[^\\]]+\\]/.test(social.href),
+  (social) => !social.href.includes("["),
 );
 
 const techStack = [
