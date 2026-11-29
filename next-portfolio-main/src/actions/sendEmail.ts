@@ -23,11 +23,15 @@ export const sendEmail = async (formData: FormData) => {
     };
   }
 
+  if (!process.env.CONTACT_EMAIL_TO) {
+    return { error: "Contact email is not configured. Set CONTACT_EMAIL_TO in .env.local." };
+  }
+
   let data;
   try {
     data = await resend.emails.send({
       from: "Contact Form <onboarding@resend.dev>",
-      to: "work.vishesh12.05@gmail.com",
+      to: process.env.CONTACT_EMAIL_TO,
       subject: "Message from contact form",
       replyTo: senderEmail as string,
       react: React.createElement(ContactFormEmail, {
