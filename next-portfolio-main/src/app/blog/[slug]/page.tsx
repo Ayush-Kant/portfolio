@@ -11,7 +11,7 @@ type BlogPostPageProps = {
 };
 
 // www is canonical; the bare host 301s to it, so JSON-LD must not point there.
-const siteUrl = "https://www.vtcodecraft.in";
+const siteUrl = "https://your-domain.example";
 
 export const dynamicParams = false;
 
@@ -73,7 +73,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     url: articleUrl,
     author: {
       "@type": "Person",
-      name: "Vishesh Tripathi",
+      name: "[YOUR_NAME]",
     },
     image: post.cover ? new URL(post.cover, siteUrl).toString() : undefined,
     keywords: post.tags.join(", "),
