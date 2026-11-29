@@ -38,12 +38,12 @@ export default function Intro() {
             */}
             <h1 className="type-display mt-7 text-foreground">
               <span className="sr-only">
-                Vishesh Tripathi — {ROLE_FULL}
+                [YOUR_NAME] — {ROLE_FULL}
               </span>
               <span aria-hidden="true">
                 <TextType
                   as="span"
-                  text="Vishesh Tripathi"
+                  text="[YOUR_NAME]"
                   typingSpeed={50}
                   pauseDuration={2400}
                   showCursor
@@ -74,18 +74,13 @@ export default function Intro() {
 
             <div className="type-body mt-6 space-y-3 text-foreground">
               <p className="type-prose">
-                Hey, I&rsquo;m a Full Stack AI Engineer with experience
-                building web applications, API-driven systems, Chrome
-                extensions, and scalable backend features.
+                Hey, I&rsquo;m [YOUR_NAME], a [YOUR_PRIMARY_ROLE] focused on [YOUR_SPECIALIZATION].
               </p>
               <p className="type-prose">
-                I work primarily with Next.js, React, TypeScript, and modern
-                backend technologies, with a strong focus on performance, clean
-                architecture, and user-friendly products.
+                [YOUR_SHORT_BIO]. Highlight your strongest engineering skills, domains, and the kinds of systems you build.
               </p>
               <p className="type-prose">
-                I also strengthen my problem-solving foundation through Data
-                Structures and Algorithms in Java.
+                [OPTIONAL_SECOND_BIO_PARAGRAPH]
               </p>
               <p className="type-prose text-muted-foreground">
                 <span className="text-foreground">Open to work:</span>{" "}
@@ -94,7 +89,7 @@ export default function Intro() {
                 {/* Same decoration treatment as inline links in long-form
                     posts (see styles/mdx.css), so the two read as one system. */}
                 <a
-                  href="mailto:work.vishesh12.05@gmail.com"
+                  href="mailto:[YOUR_EMAIL]"
                   className="text-foreground underline decoration-border underline-offset-4 transition-colors hover:text-primary hover:decoration-primary"
                 >
                   Let&rsquo;s talk.
