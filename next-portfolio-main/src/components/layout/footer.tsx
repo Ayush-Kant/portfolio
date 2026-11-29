@@ -1,21 +1,18 @@
 import Link from "next/link";
-import { FaGithub, FaLinkedin } from "react-icons/fa";
-import { FaXTwitter } from "react-icons/fa6";
-import { SiLeetcode } from "react-icons/si";
+import { FaGithub, FaLinkedin, FaRegCircle, FaPhone } from "react-icons/fa";
+import { HiOutlineMail } from "react-icons/hi";
+
 import { RiNextjsFill, RiTailwindCssFill } from "react-icons/ri";
 import { SiTypescript, SiResend } from "react-icons/si";
 import { TbBrandFramerMotion } from "react-icons/tb";
 
 const socialLinks = [
-  { label: "GitHub", href: "https://github.com/[GITHUB_USERNAME]", icon: FaGithub },
-  { label: "LinkedIn", href: "https://linkedin.com/in/[LINKEDIN_USERNAME]", icon: FaLinkedin },
-  { label: "X", href: "https://x.com/[X_USERNAME]", icon: FaXTwitter },
-  { label: "LeetCode", href: "https://leetcode.com/u/[LEETCODE_USERNAME]/", icon: SiLeetcode },
+  { label: "GitHub", href: "https://github.com/dikshaforsure", icon: FaGithub },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/diksha-anand-b46739303/", icon: FaLinkedin },
+  { label: "Codolio", href: "https://codolio.com/profile/gAOkiraq", icon: FaRegCircle },
+  { label: "Email", href: "mailto:dikshaax3@gmail.com", icon: HiOutlineMail },
+  { label: "Phone", href: "tel:+919334212799", icon: FaPhone },
 ] as const;
-
-const configuredSocialLinks = socialLinks.filter(
-  (social) => !social.href.includes("["),
-);
 
 const techStack = [
   {
@@ -48,7 +45,7 @@ export default function Footer() {
           data-numeric
           className="mb-3 block text-xs font-medium uppercase tracking-widest text-muted-foreground"
         >
-          &copy; {new Date().getFullYear()} [YOUR_NAME]
+          &copy; {new Date().getFullYear()} Diksha Anand
         </small>
         <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-[11px] text-muted-foreground">
           <span>Built with</span>
@@ -68,12 +65,11 @@ export default function Footer() {
         </div>
         {/* The hero no longer carries social links, so they live here. */}
         <div className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 border-t border-border pt-4">
-          {configuredSocialLinks.map((social) => (
+          {socialLinks.map((social) => (
             <Link
               key={social.label}
               href={social.href}
-              target="_blank"
-              rel="noopener noreferrer"
+              {...(social.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
               className="inline-flex min-h-11 items-center gap-2 text-[11px] text-muted-foreground transition hover:text-foreground"
             >
               <social.icon className="text-sm opacity-55" />
