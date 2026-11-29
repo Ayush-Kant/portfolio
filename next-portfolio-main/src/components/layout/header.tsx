@@ -8,7 +8,7 @@ import ThemeToggle from "@/components/ui/theme-toggle";
 import { links } from "@/lib/data";
 
 const RESUME_HREF =
-  "https://drive.google.com/file/d/1uljZezLmLt1QII77AEl0bsHr-VCr-NSZ/view?usp=sharing";
+  "/resume.pdf";
 
 /**
  * Site header.
@@ -53,7 +53,7 @@ export default function Header() {
           */}
           <Link
             href="/"
-            aria-label="Vishesh Tripathi, home"
+            aria-label="[YOUR_NAME], home"
             className="relative flex h-16 w-[50px] shrink-0 items-center sm:w-[57px]"
           >
             {/* 75% of the row height, full width, centred by the auto margins
