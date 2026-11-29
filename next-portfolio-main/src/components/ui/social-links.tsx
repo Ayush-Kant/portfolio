@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { IconType } from "react-icons";
-import { FaGithub, FaLinkedin, FaRegCircle } from "react-icons/fa";
+import { FaGithub, FaLinkedin, FaRegCircle, FaPhone } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
 import { HiOutlineMail } from "react-icons/hi";
 import { SiLeetcode } from "react-icons/si";
@@ -18,7 +18,8 @@ const configuredSocialLinks = socialLinks.filter(
 const ICONS: Record<string, IconType> = {
   GitHub: FaGithub,
   LinkedIn: FaLinkedin,
-  Peerlist: FaRegCircle,
+  Codolio: FaRegCircle,
+  Phone: FaPhone,
   X: FaXTwitter,
   LeetCode: SiLeetcode,
   Email: HiOutlineMail,
@@ -49,7 +50,7 @@ export default function SocialLinks({ className = "" }: { className?: string }) 
                 ? { target: "_blank", rel: "noopener noreferrer" }
                 : {})}
               className={`flex h-11 w-11 items-center justify-center text-base transition hover:bg-accent hover:text-foreground ${
-                social.label === "Peerlist" ? "text-primary" : "text-muted-foreground"
+                social.label === "Codolio" ? "text-primary" : "text-muted-foreground"
               } ${index > 0 ? "border-l border-border" : ""}`}
             >
               <Icon aria-hidden />
