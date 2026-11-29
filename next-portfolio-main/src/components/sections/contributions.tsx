@@ -14,11 +14,13 @@ function Panel({
   unit,
   calendar,
   href,
+  metric,
 }: {
   label: string;
   unit: string;
   calendar: Calendar | null;
   href: string;
+  metric: string;
 }) {
   return (
     <div>
@@ -36,7 +38,7 @@ function Panel({
 
         {calendar ? (
           <span className="type-meta tabular-nums text-[var(--text-subtle)]">
-            {calendar.total.toLocaleString()} submissions in the last year
+            {calendar.total.toLocaleString()} {metric} in the last year
           </span>
         ) : null}
       </div>
@@ -78,6 +80,7 @@ export default async function Contributions() {
           unit="submission"
           calendar={leetcode}
           href={`https://leetcode.com/u/${LEETCODE_USERNAME}/`}
+          metric="submissions"
         />
 
         <Panel
@@ -85,6 +88,7 @@ export default async function Contributions() {
           unit="contribution"
           calendar={github}
           href={`https://github.com/${GITHUB_LOGIN}`}
+          metric="contributions"
         />
       </div>
 
