@@ -74,18 +74,18 @@ export const myProjects = [
     flagship: 3,
     tags: [
       { id: 1, name: "React", icon: SiReact },
-      { id: 2, name: "Vite", icon: SiVercel },
+      { id: 2, name: "Vite", icon: SiReact },
       { id: 3, name: "Redux Toolkit", icon: SiReact },
       { id: 4, name: "Node.js", icon: SiNodedotjs },
       { id: 5, name: "Express.js", icon: SiExpress },
       { id: 6, name: "MongoDB", icon: SiMongodb },
       { id: 7, name: "Redis", icon: SiRedis },
-      { id: 8, name: "LangChain", icon: SiReact },
-      { id: 9, name: "LangGraph", icon: SiReact },
+      { id: 8, name: "LangChain", icon: SiNodedotjs },
+      { id: 9, name: "LangGraph", icon: SiNodedotjs },
       { id: 10, name: "Monaco Editor", icon: SiTypescript },
       { id: 11, name: "Socket.IO", icon: SiReact },
       { id: 12, name: "node-pty", icon: SiTypescript },
-      { id: 13, name: "Razorpay", icon: SiPrisma }
+      { id: 13, name: "Razorpay", icon: SiVercel }
     ]
   },
   { title: "[PROJECT_4_NAME]", points: ["[PROJECT_4_HIGHLIGHT_1]", "[PROJECT_4_HIGHLIGHT_2]", "[PROJECT_4_HIGHLIGHT_3]"], href: "#", repoHref: "https://github.com/[GITHUB_USERNAME]/[PROJECT_4_REPOSITORY]", tags: [{ id: 1, name: "React", icon: SiReact }, { id: 2, name: "Node.js", icon: SiNodedotjs }, { id: 3, name: "MongoDB", icon: SiMongodb }, { id: 4, name: "Redis", icon: SiRedis }] },
