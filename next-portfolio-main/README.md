@@ -1,12 +1,20 @@
-# Vishesh Tripathi Portfolio
+# [YOUR_NAME] Portfolio
 
-Modern portfolio website for Vishesh Tripathi, a full-stack developer focused on polished web applications, API-driven systems, backend features, and user-friendly product experiences.
+Modern portfolio website for [YOUR_NAME], a full-stack developer focused on polished web applications, API-driven systems, backend features, and user-friendly product experiences.
 
-Live site: [vtcodecraft.in](https://vtcodecraft.in/)
+Live site: [your-domain.example](https://your-domain.example/)
+
+## Template personalisation
+
+This repository is a reusable portfolio template. Replace all bracketed values such as `[YOUR_NAME]`, `[YOUR_EMAIL]`, `[YOUR_DOMAIN]`, `[GITHUB_USERNAME]`, `[YOUR_PRIMARY_ROLE]`, `[COMPANY_1_NAME]`, and `[PROJECT_1_NAME]` before deployment. Profile, experience, education and project content are stored in `src/lib/site.ts`, `src/lib/data.ts`, and `src/lib/experience.ts`.
+
+### Personal assets to replace
+
+Replace the original profile and identity assets in `public/images/` with images and branding you own or are authorized to use. This includes profile photos, logo variants, `OG_Image.png`, favicon files and the 3D scene assets if you want different artwork. Add your own résumé at `public/images/resume.pdf`. Do not publish another person’s portrait, logos or résumé as your own.
 
 ## Overview
 
-This project is a personal developer portfolio built with Next.js App Router, React, TypeScript, Tailwind CSS, MDX, Velite, Framer Motion, GSAP, and Three.js. It presents Vishesh's profile, skills, experience, selected projects, writing, and contact form in a responsive, animated interface.
+This project is a personal developer portfolio built with Next.js App Router, React, TypeScript, Tailwind CSS, MDX, Velite, Framer Motion, GSAP, and Three.js. It presents [YOUR_NAME]'s profile, skills, experience, selected projects, writing, and contact form in a responsive, animated interface.
 
 The website is designed to be more than a static resume. It includes smooth scrolling, section-aware navigation, typed blog content, SEO metadata, structured article data, interactive project cards, a WebGL laptop scene, theme-aware visuals, and production analytics.
 
@@ -90,7 +98,7 @@ The website is designed to be more than a static resume. It includes smooth scro
 
 - Node.js compatible with Next.js 16.
 - npm.
-- A Resend API key if you want the contact form to send real emails.
+- A Resend API key and your own `CONTACT_EMAIL_TO` address if you want the contact form to send real emails.
 
 ### Install
 
@@ -104,10 +112,12 @@ Create a `.env.local` file in the project root:
 
 ```env
 RESEND_API_KEY=your_resend_api_key
-NEXT_PUBLIC_SITE_URL=https://vtcodecraft.in
+CONTACT_EMAIL_TO=you@example.com
+CONTACT_EMAIL_FROM="Portfolio Contact <contact@yourdomain.com>"
+NEXT_PUBLIC_SITE_URL=https://your-domain.example
 ```
 
-`RESEND_API_KEY` is required for the contact form server action. `NEXT_PUBLIC_SITE_URL` is used by the root metadata base and defaults to `https://vtcodecraft.in` when not provided.
+`RESEND_API_KEY` and `CONTACT_EMAIL_TO` are required for contact delivery. `CONTACT_EMAIL_FROM` is optional. `NEXT_PUBLIC_SITE_URL` should be set to your deployed domain.
 
 ### Development
 
@@ -208,7 +218,7 @@ Project cards and skills are driven from `src/lib/data.ts`. Update this file to 
 | Path | Purpose |
 | --- | --- |
 | `public/images/profile.png` | Profile image used on the home page and sidebar. |
-| `public/images/Vishesh Tripathi Resume.pdf` | Local resume asset. |
+| `public/images/resume.pdf` | Local resume asset. |
 | `public/images/blogs` | Blog cover images. |
 | `public/models/asus_tuf_f15.glb` | 3D laptop model used in the projects scene. |
 
@@ -252,4 +262,4 @@ These should be fixed separately before treating lint as a clean project health 
 
 ## License
 
-This is a personal portfolio project for Vishesh Tripathi. The code and design can be used for learning and inspiration; please do not copy the personal branding, identity, written content, or private contact details as your own.
+Check the repository license and the licenses of included third-party assets before reuse. Replace all placeholder content and personal assets with material you own or are authorized to publish.
