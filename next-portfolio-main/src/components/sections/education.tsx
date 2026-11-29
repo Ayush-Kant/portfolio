@@ -69,7 +69,7 @@ export default function Education() {
                 which reads as a broken column rather than as a gap.
               */}
               <p className="type-eyebrow tabular-nums text-muted-foreground lg:col-start-4 lg:text-right">
-                {item.start} — {item.end}
+                {item.end ? `${item.start} — ${item.end}` : item.start}
               </p>
             </article>
           </li>
@@ -79,7 +79,7 @@ export default function Education() {
       {/* One line, not a transcript. Enough to show the fundamentals are
           formal rather than self-declared. */}
       <p className="type-eyebrow mt-5 leading-[1.9] text-[var(--text-faint)]">
-        Coursework  ·  {coursework.join("  ·  ")}
+        CS fundamentals  ·  {coursework.join("  ·  ")}
       </p>
     </section>
   );
