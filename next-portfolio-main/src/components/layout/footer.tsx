@@ -13,6 +13,10 @@ const socialLinks = [
   { label: "LeetCode", href: "https://leetcode.com/u/[LEETCODE_USERNAME]/", icon: SiLeetcode },
 ] as const;
 
+const configuredSocialLinks = socialLinks.filter(
+  (social) => !/\\[[^\\]]+\\]/.test(social.href),
+);
+
 const techStack = [
   {
     name: "Next.js",
@@ -64,7 +68,7 @@ export default function Footer() {
         </div>
         {/* The hero no longer carries social links, so they live here. */}
         <div className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 border-t border-border pt-4">
-          {socialLinks.map((social) => (
+          {configuredSocialLinks.map((social) => (
             <Link
               key={social.label}
               href={social.href}
