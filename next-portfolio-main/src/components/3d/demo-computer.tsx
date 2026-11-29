@@ -7,7 +7,7 @@ Title: LAPTOP 3D MODEL (Asus Tuf Dash F15 2022)
 */
 
 import React, { JSX, useEffect, useMemo, useState } from "react";
-import { useGLTF, useTexture } from "@react-three/drei";
+import { useGLTF } from "@react-three/drei";
 import { useThree } from "@react-three/fiber";
 import {
   CanvasTexture,
@@ -17,7 +17,6 @@ import {
   Mesh,
   MeshStandardMaterial,
   SRGBColorSpace,
-  type Texture,
 } from "three";
 
 /**
@@ -53,15 +52,66 @@ export const DemoComputer: React.FC<DemoComputerProps> = (props) => {
   const { nodes, materials } = useGLTF("/models/asus_tuf_f15.glb") as unknown as GLTFResult;
 
   /*
-    The laptop screen carries the portrait, so the page needs no separate
-    avatar. Suspends with the model inside the existing Suspense boundary.
-
-    A dedicated asset rather than the 1254px source: useTexture fetches the raw
-    file and bypasses next/image, so pointing this at the original downloaded
-    1.9 MB for one screen.
+    The laptop screen uses a generated nameplate rather than a portrait asset.
+    This keeps the visual identity personal without assuming a photo that is
+    not present in the supplied resume.
   */
-  const baseTexture = useTexture("/images/profile-screen.jpg") as Texture;
-  const maxAnisotropy = useThree((state) => state.gl.capabilities.getMaxAnisotropy());
+  const baseTexture = useMemo(() => {
+    const canvas = document.createElement("canvas");
+    canvas.width = 1536;
+    canvas.height = 960;
+
+    const ctx = canvas.getContext("2d");
+
+    if (ctx) {
+      const gradient = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+      gradient.addColorStop(0, "#0d1929");
+      gradient.addColorStop(0.55, "#17324f");
+      gradient.addColorStop(1, "#24517a");
+      ctx.fillStyle = gradient;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.strokeStyle = "rgba(190, 218, 255, 0.08)";
+      ctx.lineWidth = 2;
+      for (let x = 0; x <= canvas.width; x += 96) {
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, canvas.height);
+        ctx.stroke();
+      }
+      for (let y = 0; y <= canvas.height; y += 96) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(canvas.width, y);
+        ctx.stroke();
+      }
+
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillStyle = "rgba(255, 255, 255, 0.94)";
+      ctx.font = "700 260px Arial, sans-serif";
+      ctx.fillText("DA", canvas.width * 0.73, canvas.height * 0.42);
+
+      ctx.fillStyle = "rgba(255, 255, 255, 0.9)";
+      ctx.font = "600 76px Arial, sans-serif";
+      ctx.fillText("DIKSHA ANAND", canvas.width * 0.73, canvas.height * 0.68);
+
+      ctx.fillStyle = "rgba(177, 211, 255, 0.9)";
+      ctx.font = "500 32px Arial, sans-serif";
+      ctx.fillText("SOFTWARE ENGINEER  /  APPLIED AI", canvas.width * 0.73, canvas.height * 0.77);
+    }
+
+    const texture = new CanvasTexture(canvas);
+    texture.colorSpace = SRGBColorSpace;
+    texture.flipY = false;
+    texture.minFilter = LinearMipmapLinearFilter;
+    texture.magFilter = LinearFilter;
+    texture.generateMipmaps = true;
+    texture.needsUpdate = true;
+    return texture;
+  }, []);
+
+    const maxAnisotropy = useThree((state) => state.gl.capabilities.getMaxAnisotropy());
 
   // Minute resolution, like an OS clock. Ticking per second would mean a full
   // texture upload every second for a digit almost nobody reads.
@@ -126,7 +176,7 @@ export const DemoComputer: React.FC<DemoComputerProps> = (props) => {
     a time into the JPEG would freeze it at whatever moment the file was made.
   */
   const screenTexture = useMemo(() => {
-    const image = baseTexture.image as HTMLImageElement | undefined;
+    const image = baseTexture.image as HTMLCanvasElement | undefined;
 
     if (!image?.width) return baseTexture;
 
@@ -140,28 +190,7 @@ export const DemoComputer: React.FC<DemoComputerProps> = (props) => {
 
     ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
 
-    /*
-      White balance for the portrait.
-
-      This surface is both the screen's map and its emissiveMap, so it is the
-      brightest thing in the scene and Bloom spreads it across the machine's
-      body. The source photograph is lit blue — measured over the whole image,
-      its mean is r44 g44 b56 — and that cast was accounting for essentially
-      all of the scene's blue: the rendered frame measured a blue excess of
-      10.9 against the image's own 11.6, while the two tinted lights together
-      contributed only 2.
-
-      A multiply pass is used rather than per-pixel arithmetic: getImageData
-      over 1536x960 would run on the main thread every time the clock ticks.
-      This trims blue and a little green, which neutralises the cast without
-      touching the portrait's skin tones the way a saturation cut would.
-
-      Applied before the clock is drawn, so the clock stays neutral white.
-    */
-    ctx.globalCompositeOperation = "multiply";
-    ctx.fillStyle = "rgb(255, 249, 202)";
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-    ctx.globalCompositeOperation = "source-over";
+    // The generated wallpaper is already color-balanced; retain its base colors.
 
     if (now) {
       const { time, day } = formatClock(now);
@@ -213,9 +242,8 @@ export const DemoComputer: React.FC<DemoComputerProps> = (props) => {
     // Matches the source image orientation, which is already drawn top-left.
     texture.flipY = false;
     /*
-      The screen is viewed at a yaw, so without anisotropic filtering the
-      texture smears along the viewing angle and reads as blurry regardless of
-      how large the source is.
+      The screen is viewed at a yaw, so anisotropic filtering keeps the
+      generated wallpaper crisp along the viewing angle.
     */
     texture.anisotropy = maxAnisotropy;
     texture.minFilter = LinearMipmapLinearFilter;
