@@ -103,7 +103,7 @@ export const myProjects = [
       "Implemented a retrieval-augmented generation workflow using LlamaIndex VectorStoreIndex and the locally loaded BAAI/bge-small-en-v1.5 Hugging Face embedding model, keeping document embeddings local after the model download.",
       "Integrated Groq-hosted LLM answer synthesis with a custom QA prompt that grounds responses in retrieved repository excerpts and instructs the model to acknowledge missing evidence rather than guess.",
       "Added configurable top-k retrieval, streamed answer rendering, source-file path display, chat history in Streamlit session state, and Markdown answer downloads.",
-      "Used Streamlit resource caching for the embedding model, repository documents, and vector index; tested retrieval at different top-k values and documented cache invalidation, in-memory index lifecycle, provider data-sharing, and security limitations."
+      "Used Streamlit resource caching for the embedding model, repository documents, and vector index; tested retrieval at top-k values of 2, 5, and 10, and documented cache behavior, the in-memory index lifecycle, provider data-sharing, and security limitations."
     ],
     href: "https://repogpt-n58ndw9ykzbamjjtayaza8.streamlit.app/",
     repoHref: "https://github.com/dikshaforsure/RepoGPT",
