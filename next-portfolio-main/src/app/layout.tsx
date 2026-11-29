@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
@@ -167,10 +168,9 @@ export default function RootLayout({
           mechanism — an effect, a provider, a cookie round trip — paints the
           dark document first and flashes it at light-theme visitors.
         */}
-        <script
-          dangerouslySetInnerHTML={{ __html: themeInitScript }}
-          suppressHydrationWarning
-        />
+        <Script id="theme-init" strategy="beforeInteractive">
+          {themeInitScript}
+        </Script>
       </head>
       <body
         className={`${geistSans.className} ${geistSans.variable} ${geistMono.variable} relative flex min-h-screen min-h-dvh flex-col overflow-x-hidden bg-background text-foreground`}
