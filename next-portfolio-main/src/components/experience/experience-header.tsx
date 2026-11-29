@@ -1,7 +1,6 @@
 import { MotionMountSection } from "@/components/ui/reveal";
 
-const RESUME_HREF =
-  "https://drive.google.com/file/d/1uljZezLmLt1QII77AEl0bsHr-VCr-NSZ/view?usp=sharing";
+const PROFILE_HREF = "https://codolio.com/profile/gAOkiraq";
 
 /**
  * Route hero.
@@ -66,12 +65,12 @@ export default function ExperienceHeader({
 
       <div className="mt-7 flex flex-wrap items-center gap-x-6">
         <a
-          href={RESUME_HREF}
+          href={PROFILE_HREF}
           target="_blank"
           rel="noopener noreferrer"
           className="group/link inline-flex min-h-11 items-center gap-1.5 type-button text-muted-foreground transition-colors hover:text-foreground"
         >
-          Résumé
+          Codolio
           <span
             aria-hidden
             className="translate-y-px transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 motion-reduce:transition-none"
