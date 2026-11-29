@@ -64,7 +64,7 @@ function toView(project: RawProject): ProjectView {
     stack,
     outcome: "outcome" in project ? project.outcome : undefined,
     liveHref:
-      /^https?:\\/\\/\\S+$/i.test(project.href) && !project.href.includes("[")
+      /^https?:\/\/\S+$/i.test(project.href) && !project.href.includes("[")
         ? project.href
         : undefined,
     repoHref: project.repoHref,
