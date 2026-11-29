@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 
 import { posts } from "#site/content";
 
-const siteUrl = "https://www.vtcodecraft.in";
+const siteUrl = "https://your-domain.example";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const publishedPosts = posts.filter((post) => post.published);
