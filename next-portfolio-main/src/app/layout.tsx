@@ -36,7 +36,7 @@ const siteName = SITE_NAME;
   visible label on the page.
 */
 const siteTitle = `${siteName} | ${ROLE_PRIMARY}`;
-const siteDescription = `${ROLE_PRIMARY} and ${ROLE_SECONDARY} building scalable web applications, API-driven systems, Chrome extensions, and modern digital experiences using Next.js, React, TypeScript, and backend technologies.`;
+const siteDescription = `${ROLE_PRIMARY} focused on backend/full-stack software and applied AI, building REST APIs, real-time collaboration tools, RAG applications, and NLP systems with React, Node.js, Python, and PostgreSQL.`;
 /*
   Points at public/images/OG_Image.png.
 
@@ -52,15 +52,15 @@ const siteDescription = `${ROLE_PRIMARY} and ${ROLE_SECONDARY} building scalable
   keyed on the old URL misses regardless; a version parameter on top of that
   is one more thing to remember to bump.
 */
-const ogImageUrl = `${siteUrl}/images/OG_Image.png`;
+const ogImageUrl = "https://github.com/dikshaforsure.png";
 const ogImage = {
   url: ogImageUrl,
   secureUrl: ogImageUrl,
   /* Read off the file rather than carried over: the previous values said
      1731x909 and described the artwork before this one. */
-  width: 1734,
-  height: 907,
-  alt: `Developer portfolio for ${SITE_NAME}, ${ROLE_FULL}.`,
+  width: 400,
+  height: 400,
+  alt: `GitHub profile image for ${SITE_NAME}.`,
   type: "image/png",
 };
 
@@ -90,7 +90,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
     default: siteTitle,
-    template: "%s | ${SITE_NAME}",
+    template: `%s | ${SITE_NAME}`,
   },
   description: siteDescription,
   applicationName: SITE_NAME,
@@ -100,7 +100,7 @@ export const metadata: Metadata = {
     "AI Engineer",
     "Full-Stack Developer",
     SITE_NAME,
-    SITE_NAME,
+    "Applied AI",
     "Next.js Developer",
     "React Developer",
     "TypeScript",
@@ -125,8 +125,6 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    site: "@[X_USERNAME]",
-    creator: "@[X_USERNAME]",
     title: siteTitle,
     description: siteDescription,
     images: [ogImage],
