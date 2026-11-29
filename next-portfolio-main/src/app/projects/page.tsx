@@ -6,7 +6,7 @@ import SectionHeading from "@/components/ui/section-heading";
 import { MotionMountDiv, MotionMountSection } from "@/components/ui/reveal";
 import { allProjects, featuredProjects } from "@/lib/projects";
 
-const GITHUB_HREF = "https://github.com/VTCodeCraft";
+const GITHUB_HREF = "https://github.com/[GITHUB_USERNAME]";
 
 export const metadata: Metadata = {
   title: "Projects",
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     "Selected engineering work — an AI voice interview coach, a browser-native gesture CAPTCHA, a timezone-aware scheduling platform, and other shipped tools.",
   alternates: { canonical: "/projects" },
   openGraph: {
-    title: "Projects | Vishesh Tripathi",
+    title: "Projects | [YOUR_NAME]",
     description:
       "Selected engineering work — AI voice pipelines, computer-vision CAPTCHA, finance and scheduling systems, and developer tooling.",
     url: "/projects",
@@ -68,9 +68,9 @@ export default function ProjectsPage() {
         {/*
           Two columns throughout, with the preview changing sides each time:
 
-            Clutchly       text | preview
-            HumanCaptcha   preview | text
-            EzMeet         text | preview
+            [PROJECT_1]       text | preview
+            [PROJECT_2]   preview | text
+            [PROJECT_3]         text | preview
 
           The alternation is what keeps three consecutive splits from reading
           as a repeated template — the eye tracks the switch rather than
@@ -111,7 +111,7 @@ export default function ProjectsPage() {
 
         <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
           <a
-            href="mailto:work.vishesh12.05@gmail.com"
+            href="mailto:[YOUR_EMAIL]"
             className="inline-flex min-h-11 items-center justify-center rounded-md bg-primary px-6 type-button text-primary-foreground transition hover:opacity-90 active:scale-[0.98]"
           >
             Email me
