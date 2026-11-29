@@ -52,16 +52,12 @@ const siteDescription = `${ROLE_PRIMARY} focused on backend/full-stack software 
   keyed on the old URL misses regardless; a version parameter on top of that
   is one more thing to remember to bump.
 */
-const ogImageUrl = "https://github.com/dikshaforsure.png";
+const ogImageUrl = "https://avatars.githubusercontent.com/u/162050528?v=4";
 const ogImage = {
   url: ogImageUrl,
   secureUrl: ogImageUrl,
-  /* Read off the file rather than carried over: the previous values said
-     1731x909 and described the artwork before this one. */
-  width: 400,
-  height: 400,
   alt: `GitHub profile image for ${SITE_NAME}.`,
-  type: "image/png",
+  type: "image/jpeg",
 };
 
 /*
