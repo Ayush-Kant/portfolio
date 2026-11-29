@@ -7,8 +7,7 @@ import BlogList from "@/components/blog/blog-list";
 import { publishedPosts } from "@/lib/blog";
 
 export const metadata: Metadata = {
-  // Just "Blog": the root layout's title template appends the name, so
-  // spelling it out here produced "Blog | [YOUR_NAME] | [YOUR_NAME]".
+  // Just "Blog": the root layout's title template appends the site name.
   title: "Blog",
   description:
     "Notes on design systems, frontend craft, and the implementation details behind polished products.",
