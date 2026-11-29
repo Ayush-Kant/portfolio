@@ -1,9 +1,9 @@
 /**
  * Contribution calendars for the homepage proof section.
  *
- * Both sources are fetched server-side and cached for a day. Neither is
- * allowed to break the page: every failure path returns null and the section
- * renders an honest empty state rather than invented activity.
+ * The calendars are fetched server-side and cached for a day. Neither source
+ * is allowed to break the page: every failure path returns null and the
+ * section renders an honest empty state rather than invented activity.
  */
 
 export type ContributionDay = {
