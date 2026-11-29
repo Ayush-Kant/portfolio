@@ -139,6 +139,8 @@ export const myProjects = [
     ],
     href: "https://repogpt-n58ndw9ykzbamjjtayaza8.streamlit.app/",
     repoHref: "https://github.com/dikshaforsure/RepoGPT",
+    featured: true,
+    flagship: 5,
     tags: [
       { id: 1, name: "Python", icon: SiPython },
       { id: 2, name: "Streamlit", icon: SiReact },
