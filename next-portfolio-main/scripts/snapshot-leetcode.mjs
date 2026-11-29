@@ -17,9 +17,9 @@
 import fs from "node:fs";
 import path from "node:path";
 
-const USERNAME = "VTCodeCraft";
-const START = "2025-10-09";
-const END = "2026-10-09";
+const USERNAME = process.env.LEETCODE_USERNAME ?? "[LEETCODE_USERNAME]";
+const START = process.env.LEETCODE_SNAPSHOT_START ?? "[START_YYYY-MM-DD]";
+const END = process.env.LEETCODE_SNAPSHOT_END ?? "[END_YYYY-MM-DD]";
 const OUT = path.join("src", "data", "leetcode-history.json");
 
 const QUERY = `
@@ -63,6 +63,10 @@ async function fetchYear(year) {
     /* Keyed by unix-second timestamp as a string. */
     entries: JSON.parse(calendar.submissionCalendar),
   };
+}
+
+if (USERNAME.startsWith("[") || START.startsWith("[") || END.startsWith("[")) {
+  throw new Error("Set LEETCODE_USERNAME, LEETCODE_SNAPSHOT_START, and LEETCODE_SNAPSHOT_END before generating this snapshot.");
 }
 
 const years = [];
