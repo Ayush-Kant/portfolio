@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     "Notes on design systems, frontend craft, and the implementation details behind polished products.",
   alternates: { canonical: "/blog" },
   openGraph: {
-    title: "Blog | [YOUR_NAME]",
+    title: "Blog | Diksha Anand",
     description:
       "Notes on design systems, frontend craft, and the implementation details behind polished products.",
     url: "/blog",
