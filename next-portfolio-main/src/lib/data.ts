@@ -54,16 +54,19 @@ export const myProjects = [
   { title: "[PROJECT_2_NAME]", shortTitle: "[PROJECT_2_SHORT_NAME]", summary: "[PROJECT_2_SUMMARY]", stack: "[PROJECT_2_TECH_STACK]", outcome: "[PROJECT_2_OUTCOME]", flagship: 2, points: ["[PROJECT_2_HIGHLIGHT_1]", "[PROJECT_2_HIGHLIGHT_2]", "[PROJECT_2_HIGHLIGHT_3]"], href: "https://[PROJECT_2_LIVE_URL]", repoHref: "https://github.com/[GITHUB_USERNAME]/[PROJECT_2_REPOSITORY]", featured: true, tags: [{ id: 1, name: "React", icon: SiReact }, { id: 2, name: "TypeScript", icon: SiTypescript }, { id: 3, name: "Node.js", icon: SiNodedotjs }, { id: 4, name: "Redis", icon: SiRedis }] },
   {
     title: "Vector-IDE",
+    shortTitle: "Vector-IDE",
     summary:
       "An AI-assisted, browser-based development environment that turns natural-language requests into real project file operations through a LangGraph coding agent.",
     stack:
       "React · Vite · Redux Toolkit · Express · MongoDB · Redis · LangChain · LangGraph · OpenRouter · Monaco Editor · xterm.js · Socket.IO · node-pty · Razorpay",
+    outcome:
+      "A unified coding workspace combining AI-assisted file editing, a browser editor, terminal, preview, and credit-based usage.",
     points: [
       "Designed a service-oriented backend with an API gateway and separate authentication, project, file, AI, terminal, and payment services.",
-      "Built a LangGraph agent with six schema-validated tools to inspect a project tree, read files, create folders/files, update files, and delete files through the file service.",
+      "Built a LangGraph agent with six schema-validated tools to inspect project trees, read files, create folders/files, update files, and delete files through the file service.",
       "Streamed AI progress and file-operation events to the React client over Server-Sent Events, allowing the workspace to display execution progress and refresh the file explorer.",
       "Implemented Firebase Google sign-in with backend ID-token verification and Redis-backed, HTTP-only application sessions; stored user, project, file, and payment records in MongoDB.",
-      "Integrated a browser code editor with Monaco, an interactive terminal using xterm.js, Socket.IO and node-pty, a lightweight HTML/CSS/JavaScript iframe preview, and Razorpay-based credit purchases."
+      "Integrated Monaco Editor, an interactive terminal using xterm.js, Socket.IO and node-pty, a lightweight HTML/CSS/JavaScript iframe preview, and Razorpay-based credit purchases."
     ],
     href: "#",
     repoHref: "https://github.com/Ayush-Kant/Vector-IDE",
@@ -81,7 +84,8 @@ export const myProjects = [
       { id: 9, name: "LangGraph", icon: SiReact },
       { id: 10, name: "Monaco Editor", icon: SiTypescript },
       { id: 11, name: "Socket.IO", icon: SiReact },
-      { id: 12, name: "Razorpay", icon: SiPrisma }
+      { id: 12, name: "node-pty", icon: SiTypescript },
+      { id: 13, name: "Razorpay", icon: SiPrisma }
     ]
   },
   { title: "[PROJECT_4_NAME]", points: ["[PROJECT_4_HIGHLIGHT_1]", "[PROJECT_4_HIGHLIGHT_2]", "[PROJECT_4_HIGHLIGHT_3]"], href: "#", repoHref: "https://github.com/[GITHUB_USERNAME]/[PROJECT_4_REPOSITORY]", tags: [{ id: 1, name: "React", icon: SiReact }, { id: 2, name: "Node.js", icon: SiNodedotjs }, { id: 3, name: "MongoDB", icon: SiMongodb }, { id: 4, name: "Redis", icon: SiRedis }] },
