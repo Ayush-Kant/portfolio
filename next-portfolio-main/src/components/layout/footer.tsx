@@ -7,10 +7,10 @@ import { SiTypescript, SiResend } from "react-icons/si";
 import { TbBrandFramerMotion } from "react-icons/tb";
 
 const socialLinks = [
-  { label: "GitHub", href: "https://github.com/VTCodeCraft", icon: FaGithub },
-  { label: "LinkedIn", href: "https://linkedin.com/in/vishesh-tripathi-6b6a41213", icon: FaLinkedin },
-  { label: "X", href: "https://x.com/VTCodeCraft_", icon: FaXTwitter },
-  { label: "LeetCode", href: "https://leetcode.com/u/VTCodeCraft/", icon: SiLeetcode },
+  { label: "GitHub", href: "https://github.com/[GITHUB_USERNAME]", icon: FaGithub },
+  { label: "LinkedIn", href: "https://linkedin.com/in/[LINKEDIN_USERNAME]", icon: FaLinkedin },
+  { label: "X", href: "https://x.com/[X_USERNAME]", icon: FaXTwitter },
+  { label: "LeetCode", href: "https://leetcode.com/u/[LEETCODE_USERNAME]/", icon: SiLeetcode },
 ] as const;
 
 const techStack = [
@@ -44,7 +44,7 @@ export default function Footer() {
           data-numeric
           className="mb-3 block text-xs font-medium uppercase tracking-widest text-muted-foreground"
         >
-          &copy; {new Date().getFullYear()} Vishesh Tripathi
+          &copy; {new Date().getFullYear()} [YOUR_NAME]
         </small>
         <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-[11px] text-muted-foreground">
           <span>Built with</span>
