@@ -5,9 +5,6 @@ import {
   type ContributionCalendar as Calendar,
 } from "@/lib/contributions";
 import {
-  leetcodeHistory,
-  leetcodeRange,
-  leetcodeRangeLabel,
 } from "@/lib/leetcode-history";
 
 /*
@@ -24,7 +21,7 @@ import {
 // import ContributionHistoryChart from "@/components/ui/contribution-history";
 // import { getGithubHistory } from "@/lib/contributions";
 
-const GITHUB_LOGIN = "VTCodeCraft";
+const GITHUB_LOGIN = process.env.GITHUB_USERNAME ?? "[GITHUB_USERNAME]";
 
 function Panel({
   label,
@@ -107,9 +104,9 @@ function Panel({
  * look like a live feed that went quiet.
  */
 export default async function Contributions() {
-  const github = await getGithubCalendar(GITHUB_LOGIN);
+  const github = process.env.GITHUB_USERNAME ? await getGithubCalendar(GITHUB_LOGIN) : null;
 
-  if (!github && !leetcodeHistory) return null;
+  if (!github) return null;
 
   return (
     <section id="contributions" className="scroll-mt-32">
@@ -125,15 +122,6 @@ export default async function Contributions() {
           unit="contribution"
           calendar={github}
           href={`https://github.com/${GITHUB_LOGIN}`}
-        />
-        <Panel
-          label="LeetCode"
-          unit="submission"
-          calendar={leetcodeHistory}
-          href={`https://leetcode.com/u/${GITHUB_LOGIN}/`}
-          meta="submissions, historical"
-          period={`between ${leetcodeRange.start} and ${leetcodeRange.end}`}
-          note={`Historical activity · ${leetcodeRangeLabel}`}
         />
 
         {/* {history ? <ContributionHistoryChart history={history} /> : null} */}
