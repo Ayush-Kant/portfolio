@@ -12,10 +12,10 @@
  * to that module's evaluation.
  */
 export const SITE_URL = "https://your-domain.example";
-export const SITE_NAME = "[YOUR_NAME]";
+export const SITE_NAME = "Diksha Anand";
 
-export const ROLE_PRIMARY = "[YOUR_PRIMARY_ROLE]";
-export const ROLE_SECONDARY = "[YOUR_SECONDARY_ROLE]";
+export const ROLE_PRIMARY = "Software Engineer";
+export const ROLE_SECONDARY = "Backend & Applied AI Developer";
 
 /** Both roles, as shown on the page and in the OG card. */
 export const ROLE_FULL = `${ROLE_PRIMARY} / ${ROLE_SECONDARY}`;
