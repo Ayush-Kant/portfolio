@@ -36,9 +36,9 @@ export default function ProjectsPage() {
               Selected work
             </h1>
             <p className="type-prose type-body mt-5 text-muted-foreground">
-              Products, tools and experiments built across full-stack
-              engineering, AI systems and browser tooling. Live links and
-              source where they exist.
+              Full-stack applications, AI-assisted developer tooling, backend
+              systems, and practical browser experiences. Live links and source
+              are provided where available.
             </p>
           </div>
 
