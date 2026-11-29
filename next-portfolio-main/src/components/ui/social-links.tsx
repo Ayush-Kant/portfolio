@@ -11,6 +11,10 @@ import { socialLinks } from "@/lib/data";
   react-icons has no Peerlist mark, so it falls back to a neutral glyph in the
   accent colour rather than borrowing an unrelated brand icon.
 */
+const configuredSocialLinks = socialLinks.filter(
+  (social) => !social.href.includes("["),
+);
+
 const ICONS: Record<string, IconType> = {
   GitHub: FaGithub,
   LinkedIn: FaLinkedin,
@@ -25,11 +29,13 @@ const ICONS: Record<string, IconType> = {
  * object under the hero buttons instead of six loose links.
  */
 export default function SocialLinks({ className = "" }: { className?: string }) {
+  if (configuredSocialLinks.length === 0) return null;
+
   return (
     <ul
       className={`inline-flex list-none flex-wrap items-center overflow-hidden rounded-xl border border-border bg-[var(--surface-glass)] p-0 ${className}`}
     >
-      {socialLinks.map((social, index) => {
+      {configuredSocialLinks.map((social, index) => {
         const Icon = ICONS[social.label] ?? FaRegCircle;
         const isExternal = social.href.startsWith("http");
 
