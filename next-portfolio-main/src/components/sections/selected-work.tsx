@@ -29,6 +29,9 @@ const flagships = myProjects
   .slice()
   .sort((a, b) => a.flagship - b.flagship);
 
+const hasLiveDemo = (href: string) =>
+  /^https?:\/\/\S+$/i.test(href) && !href.includes("[");
+
 /**
  * Curated index rather than every project. Each row leads with what the thing
  * is, then what it is built with, then the engineering detail worth knowing —
@@ -55,7 +58,7 @@ export default function SelectedWork() {
                     Stretched link: the whole row is the primary target, while
                     the repo link below stays independently clickable.
                   */}
-                  {project.href !== "#" ? (
+                  {hasLiveDemo(project.href) ? (
                     <Link
                       href={project.href}
                       target="_blank"
@@ -69,7 +72,7 @@ export default function SelectedWork() {
                   )}
                 </h3>
 
-                {project.href !== "#" ? (
+                {hasLiveDemo(project.href) ? (
                   <span className="type-eyebrow shrink-0 tracking-[0.16em] text-muted-foreground transition-colors group-hover:text-primary">
                     Live ↗
                   </span>
